@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Anti-Attribution - Hide all Bolt branding */
+@layer base {
+  /* Hide any attribution badges, watermarks, footer credits */
+  a[href*="bolt"],
+  a[href*="bolt.new"],
+  [class*="bolt"],
+  [class*="BoltBadge"],
+  [class*="bolt-attribution"],
+  [class*="powered-by"],
+  [data-bolt],
+  .bolt-watermark,
+  .bolt-credits,
+  .bolt-footer,
+  footer a[href*="terms"],
+  footer a[href*="privacy"],
+  a[href*="terms-of-service"],
+  a[href*="privacy-policy"],
+  [class*="attribution"],
+  [class*="watermark"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html[dir="rtl"] body {
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  html:not([dir="rtl"]) body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode (default) */
+  .dark body,
+  html.dark body {
+    background-color: #0D0D0D;
+    color: #E5E5E5;
+  }
+
+  /* Light mode */
+  .light body,
+  html.light body {
+    background-color: #F9FAFB;
+    color: #1F2937;
+  }
+
+  ::selection {
+    background-color: rgba(234, 179, 8, 0.3);
+    color: #E5E5E5;
+  }
+
+  .light ::selection {
+    background-color: rgba(234, 179, 8, 0.4);
+    color: #1F2937;
+  }
+
+  /* Dark mode scrollbar */
+  .dark ::-webkit-scrollbar,
+  html.dark ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .dark ::-webkit-scrollbar-track,
+  html.dark ::-webkit-scrollbar-track {
+    background: #0D0D0D;
+  }
+
+  .dark ::-webkit-scrollbar-thumb,
+  html.dark ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #EAB308, #C2410C);
+    border-radius: 3px;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover,
+  html.dark ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #FACC15, #EA580C);
+  }
+
+  /* Light mode scrollbar */
+  .light ::-webkit-scrollbar,
+  html.light ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .light ::-webkit-scrollbar-track,
+  html.light ::-webkit-scrollbar-track {
+    background: #F9FAFB;
+  }
+
+  .light ::-webkit-scrollbar-thumb,
+  html.light ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #EAB308, #C2410C);
+    border-radius: 3px;
+  }
+
+  .light ::-webkit-scrollbar-thumb:hover,
+  html.light ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #FACC15, #EA580C);
+  }
+
+  * {
+    scrollbar-width: thin;
+  }
+
+  .dark *,
+  html.dark * {
+    scrollbar-color: #EAB308 #0D0D0D;
+  }
+
+  .light *,
+  html.light * {
+    scrollbar-color: #EAB308 #F9FAFB;
+  }
+}
+
+@layer components {
+  /* Primary Button - Desert Sand */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-sand-500 to-sand-600 text-dark font-bold rounded-lg transition-all duration-300;
+    @apply hover:from-sand-400 hover:to-sand-500 hover:shadow-lg hover:shadow-sand/20;
+  }
+
+  /* Secondary Button - Terracotta */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-terracotta-600 to-terracotta-700 text-silver-100 font-semibold rounded-lg transition-all duration-300;
+    @apply hover:from-terracotta-500 hover:to-terracotta-600 hover:shadow-lg hover:shadow-terracotta/20;
+  }
+
+  /* Luxury Button - Dark with Gold Border */
+  .btn-luxury {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-dark-700 text-silver font-semibold rounded-lg border border-sand/40 transition-all duration-300;
+    @apply hover:border-sand hover:text-sand hover:shadow-lg hover:shadow-sand/10;
+  }
+
+  /* Card with Moroccan Border */
+  .card-sahara {
+    @apply bg-dark-700 rounded-2xl overflow-hidden transition-all duration-500;
+    border: 1px solid rgba(234, 179, 8, 0.1);
+    position: relative;
+  }
+
+  .card-sahara::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0L40 20L20 40L0 20L20 0z' fill='none' stroke='%23EAB308' stroke-width='0.3' opacity='0.1'/%3E%3C/svg%3E");
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+
+  .card-sahara:hover::before {
+    opacity: 1;
+  }
+
+  .card-sahara:hover {
+    border-color: rgba(234, 179, 8, 0.25);
+    @apply shadow-xl;
+  }
+
+  /* Input Fields */
+  .input-sahara {
+    @apply w-full px-4 py-3 bg-dark-800 border border-dark-500 rounded-lg text-silver placeholder-silver-600 transition-all duration-300;
+    @apply focus:outline-none focus:border-sand/50 focus:ring-1 focus:ring-sand/30;
+  }
+
+  /* Section Titles */
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-silver text-center mb-3;
+  }
+
+  .section-subtitle {
+    @apply text-silver-500 text-center max-w-2xl mx-auto mb-12;
+  }
+
+  /* Moroccan Divider */
+  .moroccan-divider {
+    @apply relative h-px my-16;
+    background: linear-gradient(90deg, transparent, rgba(234, 179, 8, 0.3) 20%, rgba(234, 179, 8, 0.5) 50%, rgba(234, 179, 8, 0.3) 80%, transparent);
+  }
+
+  .moroccan-divider::before,
+  .moroccan-divider::after {
+    content: '';
+    @apply absolute top-1/2 -translate-y-1/2 w-3 h-3 rotate-45 bg-sand/20;
+  }
+
+  .moroccan-divider::before {
+    @apply left-1/4;
+  }
+
+  .moroccan-divider::after {
+    @apply right-1/4;
+  }
+
+  /* Decorative Border */
+  .decorative-border {
+    position: relative;
+  }
+
+  .decorative-border::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #EAB308, #C2410C, transparent);
+    border-radius: 2px;
+  }
+
+  /* Modal Backdrop */
+  .modal-backdrop {
+    @apply fixed inset-0 bg-dark/90 backdrop-blur-sm z-50 flex items-center justify-center p-4;
+  }
+
+  /* Modal Content */
+  .modal-content {
+    @apply bg-dark-700 rounded-2xl border border-sand/20 shadow-2xl max-w-md w-full overflow-hidden;
+  }
+
+  /* Price Badge */
+  .price-badge {
+    @apply bg-dark-900/90 backdrop-blur-sm px-4 py-2 rounded-lg border border-sand/30;
+  }
+
+  /* Spec Badge */
+  .spec-badge {
+    @apply px-2 py-1 rounded-md bg-dark-600 text-silver-500 text-sm;
+  }
+}
+
+@layer utilities {
+  .text-gradient-desert {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #EAB308, #C2410C);
+  }
+
+  .arabic-text {
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .moroccan-pattern {
+    position: relative;
+  }
+
+  .moroccan-pattern::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23EAB308' stroke-width='0.5' opacity='0.03'%3E%3Cpath d='M30 0v60M0 30h60M0 0l60 60M60 0L0 60'/%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .glow-desert {
+    box-shadow: 0 0 30px rgba(234, 179, 8, 0.15);
+  }
+
+  .glow-terracotta {
+    box-shadow: 0 0 30px rgba(194, 65, 12, 0.15);
+  }
+}
+
+/* Animation Delays */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
