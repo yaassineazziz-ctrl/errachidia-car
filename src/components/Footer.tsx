@@ -66,7 +66,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-3">
               {navItems.map((item) => (
                 <li key={item.key}>
-                  
+                  <a
                     href={item.href}
                     className={`hover:text-sand transition-all duration-300 inline-flex items-center gap-2 ${textSecondaryClass}`}
                   >
@@ -85,7 +85,7 @@ const Footer: React.FC = () => {
             </h3>
             <ul className="space-y-4">
               <li>
-                
+                <a
                   href={`tel:${settings.phone}`}
                   className={`flex items-start gap-3 transition-colors ${textSecondaryClass} hover:${textPrimaryClass}`}
                 >
@@ -94,7 +94,7 @@ const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                
+                <a
                   href={`mailto:contact@${brandName.toLowerCase().replace(/\s/g, '')}.ma`}
                   className={`flex items-start gap-3 transition-colors ${textSecondaryClass} hover:${textPrimaryClass}`}
                 >
